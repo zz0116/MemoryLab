@@ -1,0 +1,9 @@
+# MemoryLab
+__pycache__/
+*.pyc
+datasets/.cache/
+datasets/longmemeval_oracle.json
+datasets/longmemeval_memorylab.json
+test_api.py
+test_embed.py
+*.log

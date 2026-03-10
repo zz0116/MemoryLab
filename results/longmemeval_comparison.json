@@ -1,0 +1,91 @@
+{
+  "tfidf": {
+    "overall_score": 0.4444444444444444,
+    "accuracy": 0.4444444444444444,
+    "correct": 8,
+    "total": 18,
+    "type_scores": {
+      "temporal-reasoning": {
+        "avg_score": 0.0,
+        "accuracy": 0.0,
+        "correct": 0,
+        "total": 3
+      },
+      "multi-session": {
+        "avg_score": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "total": 3
+      },
+      "knowledge-update": {
+        "avg_score": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "total": 3
+      },
+      "single-session-preference": {
+        "avg_score": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "correct": 2,
+        "total": 3
+      },
+      "single-session-assistant": {
+        "avg_score": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "total": 3
+      },
+      "single-session-user": {
+        "avg_score": 1.0,
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      }
+    }
+  },
+  "hunyuan": {
+    "overall_score": 0.5555555555555556,
+    "accuracy": 0.5555555555555556,
+    "correct": 10,
+    "total": 18,
+    "type_scores": {
+      "temporal-reasoning": {
+        "avg_score": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "correct": 2,
+        "total": 3
+      },
+      "multi-session": {
+        "avg_score": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "total": 3
+      },
+      "knowledge-update": {
+        "avg_score": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "total": 3
+      },
+      "single-session-preference": {
+        "avg_score": 0.6666666666666666,
+        "accuracy": 0.6666666666666666,
+        "correct": 2,
+        "total": 3
+      },
+      "single-session-assistant": {
+        "avg_score": 0.3333333333333333,
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "total": 3
+      },
+      "single-session-user": {
+        "avg_score": 1.0,
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      }
+    }
+  },
+  "num_questions": 18
+}

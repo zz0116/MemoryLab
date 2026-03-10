@@ -61,18 +61,15 @@ class LocalEmbedder:
 
 class CloudEmbedder:
     """
-    云端语义嵌入（支持任何 OpenAI 兼容的 embedding API）
-    默认使用腾讯云混元，可通过环境变量配置其他服务
+    Cloud semantic embedding via any OpenAI-compatible embedding API.
+    Configure via environment variables or config.py.
     """
     def __init__(self, api_base: str = None, api_key: str = None,
                  model: str = None):
-        import os
-        self.api_base = (api_base or os.environ.get(
-            "EMBEDDING_API_BASE", "https://api.hunyuan.cloud.tencent.com/v1")).rstrip("/")
-        self.api_key = api_key or os.environ.get(
-            "EMBEDDING_API_KEY", "your-embedding-api-key-here")
-        self.model = model or os.environ.get(
-            "EMBEDDING_MODEL", "hunyuan-embedding")
+        from config import EMBEDDING_API_BASE, EMBEDDING_API_KEY, EMBEDDING_MODEL
+        self.api_base = (api_base or EMBEDDING_API_BASE).rstrip("/")
+        self.api_key = api_key or EMBEDDING_API_KEY
+        self.model = model or EMBEDDING_MODEL
         self._session = None
         print(f"  Embedding: using cloud semantic model ({self.model})")
 

@@ -1,12 +1,10 @@
 """
-记忆策略模块 - 定义所有可调节的记忆管理策略
-每个策略都是参数化的，可以被自动优化器调整
+Memory Strategy Module — defines all tunable memory management strategies.
+Each strategy is parameterized and can be adjusted by the auto-optimizer.
 """
 import math
-import time
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional
-from datetime import datetime
 
 
 @dataclass

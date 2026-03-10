@@ -4,7 +4,7 @@
 
 *Inspired by Karpathy's [autoresearch](https://github.com/karpathy/autoresearch)*
 
-[中文文档](#中文文档)
+**English** | [中文](README_CN.md)
 
 ---
 
@@ -18,12 +18,12 @@ Instead of manually tuning parameters, MemoryLab lets AI discover the optimal me
 
 Current AI memory has clear gaps compared to human memory:
 
-- **No forgetting curve** — all information weighted equally
+- **No forgetting curve** — all information weighted equally, can't distinguish important from trivial
 - **No reinforcement** — repeated mentions don't strengthen memories
 - **No consolidation** — similar information isn't merged into higher-level understanding
 - **No intelligent eviction** — when full, simply delete the oldest
 
-Existing solutions (Mem0, LangChain Memory) offer fixed strategies, but what's the optimal strategy? How should it adapt to different scenarios? MemoryLab aims to answer this through automated experimentation.
+Existing solutions (Mem0, LangChain Memory) offer fixed strategies, but what's the optimal strategy? How should it adapt to different scenarios? Nobody knows. MemoryLab aims to answer this through automated experimentation.
 
 ## Architecture
 
@@ -148,7 +148,7 @@ MemoryLab/
 ├── benchmark_strategy.py      # Strategy comparison benchmark
 ├── compare_embeddings.py      # Quick embedding comparison (built-in scenarios)
 ├── datasets/                  # Downloaded datasets (gitignored)
-└── results/                   # Experiment results
+└── results/                   # Experiment results (gitignored)
 ```
 
 ## Core Philosophy
@@ -160,6 +160,30 @@ MemoryLab/
 
 MemoryLab's value is not in providing "the optimal strategy", but in providing a **framework for automatically discovering it**. Different use cases (customer service, personal assistant, education) may need entirely different memory strategies — MemoryLab lets you find the answer with your own data.
 
+## Ideas & Future Directions
+
+This project opens up many interesting directions worth exploring:
+
+**Memory Architecture**
+- **Memory Graph**: Replace flat memory storage with a graph structure where memories are nodes and relationships are edges. This enables "activation spreading" — retrieving one memory automatically activates related ones, similar to how human associative memory works.
+- **Hierarchical Memory**: Implement a working memory / long-term memory split. Recent conversations stay in fast-access working memory; older ones get consolidated into compressed long-term storage. The boundary and compression strategy become new tunable parameters.
+- **Episodic vs Semantic Memory**: Separate "what happened" (episodic: "user had a meeting on March 5th") from "what is generally true" (semantic: "user prefers morning meetings"). Different retrieval strategies for each type.
+
+**Optimization Methods**
+- **Genetic Algorithms**: Instead of single-point mutation, maintain a population of strategy parameter sets. Crossover the best performers. This explores the parameter space more efficiently than the current hill-climbing approach.
+- **Bayesian Optimization**: Use Gaussian processes to model the score landscape and intelligently pick the next parameter set to evaluate, reducing the number of expensive LLM-based evaluations needed.
+- **Meta-Learning**: Train a small model to predict which strategy parameters work best for a given conversation pattern, enabling real-time strategy adaptation.
+
+**Evaluation**
+- **User Simulation**: Generate diverse synthetic user personas (a forgetful student, a detail-oriented PM, a casual chatter) and test whether the optimal strategy differs per persona type.
+- **Adversarial Testing**: Deliberately inject contradictory information, test with very long time gaps, or flood with noise to stress-test memory robustness.
+- **Real Conversation Data**: Partner with chatbot platforms to evaluate on anonymized real conversation logs instead of synthetic benchmarks.
+
+**Applications**
+- **Per-User Adaptive Memory**: In production, run a lightweight version of the optimizer per user, letting the memory strategy adapt to each individual's communication patterns over time.
+- **Domain-Specific Memory Profiles**: Pre-optimize strategy profiles for common domains (medical Q&A, coding assistant, language tutor) and publish them as shareable presets.
+- **Memory-Aware Prompting**: Use the memory engine's confidence scores to dynamically adjust how much context gets injected into the LLM prompt — less confident memories get hedging language ("you might have mentioned...").
+
 ## Roadmap
 
 - [ ] Run full auto-optimization with LongMemEval as the evaluation set
@@ -168,6 +192,8 @@ MemoryLab's value is not in providing "the optimal strategy", but in providing a
 - [ ] Memory graph as a new strategy dimension
 - [ ] Multi-turn context window optimization
 - [ ] Web UI for experiment visualization
+- [ ] Genetic algorithm optimizer variant
+- [ ] Per-user adaptive memory in production settings
 
 ## Acknowledgments
 
@@ -178,87 +204,3 @@ MemoryLab's value is not in providing "the optimal strategy", but in providing a
 ## License
 
 MIT
-
----
-
-# 中文文档
-
-**AI 记忆自动优化实验室 — 让 AI 自己找到最佳记忆策略**
-
-*灵感来源：Karpathy 的 [autoresearch](https://github.com/karpathy/autoresearch) — 自我迭代优化*
-
-## 这是什么？
-
-MemoryLab 是一个自动化实验框架，用于探索和优化 AI 对话系统的记忆管理策略。
-
-核心思路：不是人类手动调参，而是让 AI 通过**"参数化策略 → 自动评估 → 保留最优 → 变异探索"**的闭环，自动发现最优的记忆管理方式。
-
-## 为什么做这个？
-
-当前 AI 的记忆能力和人类相比还有明显差距：
-
-- **没有遗忘曲线** — 所有信息权重相同，无法区分重要和琐碎
-- **没有记忆强化** — 反复提及的信息不会被加强
-- **没有记忆合并** — 相似信息不会被整合为更高层的认知
-- **没有智能淘汰** — 容量满了只能简单地删最旧的
-
-现有方案（Mem0、LangChain Memory）提供了固定策略，但**最优策略是什么？不同场景下策略应该如何调整？** MemoryLab 的目标就是用自动化实验来回答这个问题。
-
-## 快速开始
-
-### 1. 安装依赖
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. 配置 API Key
-
-编辑 `config.py` 或设置环境变量，支持任何 OpenAI 兼容 API：
-
-```bash
-export LLM_API_BASE="https://api.openai.com/v1"
-export LLM_API_KEY="sk-..."
-export LLM_MODEL="gpt-4o-mini"
-```
-
-### 3. 查看测试场景
-
-```bash
-python run.py --show-scenario
-```
-
-### 4. 运行单次评估
-
-```bash
-python run.py --test-only
-```
-
-### 5. 运行自动优化
-
-```bash
-python run.py --iterations 10
-```
-
-### 6. 使用 LongMemEval 权威测试集
-
-```bash
-python download_benchmark.py        # 下载数据集
-python benchmark_longmemeval.py     # 对比嵌入方式
-python benchmark_strategy.py        # 对比记忆策略
-```
-
-## 核心理念
-
-> 在简单场景上优化出的策略，放到权威测试集上反而变差了。
-> 这不是失败 — 这恰恰证明了自我迭代方法是有效的。
-> 优化器正确地找到了「对当前评估集」最优的策略。
-> 给它更好的评估集，它就能找到更好的策略。
-
-MemoryLab 的价值不在于提供一个"最优策略"，而在于提供一个**自动发现最优策略的框架**。不同的应用场景（客服、个人助手、教育）可能需要完全不同的记忆策略，MemoryLab 让你用自己的数据自动找到答案。
-
-## 致谢
-
-- [Karpathy's autoresearch](https://github.com/karpathy/autoresearch) — 自我迭代优化的灵感来源
-- [LongMemEval](https://github.com/xiaowu0162/LongMemEval) — 权威记忆评估测试集
-- [Mem0](https://github.com/mem0ai/mem0) — 记忆层架构参考
